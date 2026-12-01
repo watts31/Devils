@@ -687,7 +687,7 @@ html.light .nseg{background:var(--bg)}
 <section class="tab" data-tab="cap">
 <div class="subh"><button onclick="go('more')">More</button></div><div class="subt">Salary cap</div>
 <div class="card" id="capcard">
-  <h2>Salary cap <small>as of Oct 26</small></h2>
+  <h2>Salary cap <small>as of Dec 1</small></h2>
   <div id="cap"></div>
 </div>
 
@@ -1325,14 +1325,14 @@ function renderPlayers(){
 }
 
 /* ---------- Salary cap (snapshot: nhltraderumor.com cap table, Oct 26 2026; PuckPedia for statuses) ---------- */
-const CAP={limit:104000000,total:103896811,overage:1250000,asOf:'Oct 26',foot:'Hellebuyck\'s charge is prorated this season after the Oct 23 trade. "Overage & other" is last season\'s $1.25M bonus overage plus remaining charges (IR, etc.) needed to reach the reported total.',
+const CAP={limit:104000000,total:102224954,space:1277655,overage:1250000,asOf:'Dec 1',foot:'Source: CapWages, Dec 1. Mantha is on LTIR; CapWages\'s total counts only his $0.78M LTIR overage, so the player rows add up to more than the total. Hellebuyck\'s charge is prorated this season after the Oct 23 trade. The total also includes last season\'s $1.25M bonus overage.',
  // [name, pos, age, cap hit 2026-27, years left incl. this season, status at expiry, note]
  F:[['Timo Meier','RW/LW',30,8800000,5,'UFA'],['Jack Hughes','C',25,8000000,4,'UFA'],['Jesper Bratt','LW/RW',28,7875000,5,'UFA'],['Nico Hischier','C',27,7250000,6,'UFA'],
-    ['Anthony Mantha','LW/RW',32,4750000,2,'UFA'],['Arseny Gritsyuk','LW/RW',25,3250000,3,'UFA'],['Evan Rodrigues','C/RW',33,3075000,1,'UFA'],['Connor Brown','RW',32,3000000,3,'UFA'],
-    ['Luke Evangelista','RW/LW',24,3000000,6,'UFA'],['Cody Glass','C/RW',27,2500000,1,'UFA'],['Jesper Boqvist','C/LW',27,1500000,1,'UFA'],['Amadeus Lombardi','C/LW',23,875000,2,'RFA']],
+    ['Anthony Mantha','LW/RW',32,4750000,2,'UFA','LTIR'],['Arseny Gritsyuk','LW/RW',25,3250000,3,'UFA'],['Evan Rodrigues','C/RW',33,3075000,1,'UFA'],['Connor Brown','RW',32,3000000,3,'UFA'],
+    ['Luke Evangelista','RW/LW',24,3000000,6,'UFA'],['Stefan Noesen','RW/LW',33,2750000,1,'UFA'],['Cody Glass','C/RW',27,2500000,1,'UFA'],['Jesper Boqvist','C/LW',27,1500000,1,'UFA'],['Amadeus Lombardi','C/LW',23,875000,2,'RFA']],
  D:[['Dougie Hamilton','RD',33,9000000,2,'UFA'],['Luke Hughes','LD/RD',23,9000000,6,'UFA'],['Brett Pesce','RD',31,5500000,4,'UFA'],['Brenden Dillon','LD',35,4000000,1,'UFA'],
-    ['Johnathan Kovacevic','RD',29,4000000,4,'UFA','IR'],['Jonas Siegenthaler','LD',29,3400000,2,'UFA'],['Declan Chisholm','LD',26,1600000,1,'UFA']],
- G:[['Connor Hellebuyck','G',33,8098182,5,'UFA','',8500000],['Jake Allen','G',36,1800000,4,'UFA'],['Remi Poirier','G',25,850000,1,'UFA']]};
+    ['Johnathan Kovacevic','RD',29,4000000,4,'UFA','IR'],['Jonas Siegenthaler','LD',29,3400000,2,'UFA'],['Declan Chisholm','LD',26,1600000,1,'UFA'],['Anton Silayev','LD',20,1075000,3,'RFA'],['Vladislav Kolyachonok','LD/RD',25,850000,1,'RFA']],
+ G:[['Connor Hellebuyck','G',33,8098182,5,'UFA','',8500000],['Jake Allen','G',36,1800000,4,'UFA']]};
 const money=(v,d=2)=>'$'+(v/1e6).toFixed(d)+'M';
 const thru=y=>{const a=2026+y-1;return `${a}-${String(a+1).slice(2)}`};
 function renderCap(){
