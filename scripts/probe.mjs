@@ -1,0 +1,11 @@
+const get=async u=>(await fetch(u,{headers:{'User-Agent':'probe'}})).json();
+const s=await get('https://api-web.nhle.com/v1/club-schedule-season/NJD/now');
+const g=s.games.filter(x=>x.gameDate==='2026-12-07'||x.gameState==='LIVE'||x.gameState==='CRIT');
+console.log('SCHED',JSON.stringify(g.map(x=>[x.id,x.gameState,x.startTimeUTC])));
+const d=await get(`https://api-web.nhle.com/v1/gamecenter/${g[0].id}/landing`);
+console.log('STATE',d.gameState,d.clock?.timeRemaining,d.periodDescriptor?.number);
+for(const p of d.summary?.scoring||[])for(const x of p.goals||[])console.log('GOAL',p.periodDescriptor?.number,x.timeInPeriod,x.lastName?.default,'clip=',x.highlightClip,'fr=',x.highlightClipFr,'sharing=',x.highlightClipSharingUrl, 'disc=',x.discreteClip);
+const pbp=await get(`https://api-web.nhle.com/v1/gamecenter/${g[0].id}/play-by-play`).catch(()=>null);
+console.log('PBPKEYS',Object.keys(pbp||{}).join(','));
+const v=await get(`https://api-web.nhle.com/v1/gamecenter/${g[0].id}/right-rail`).catch(()=>null);
+console.log('RR',JSON.stringify(v?.gameVideo||{}).slice(0,300));
