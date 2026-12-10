@@ -153,6 +153,7 @@ async function advData() {
   const mine = new Set([...(club.skaters || []), ...(club.goalies || [])].map((p) => String(p.playerId)));
   const r1 = (v, n = 1) => (v == null || isNaN(v) ? null : +(+v).toFixed(n));
   const out = { season: sid, sk: {}, g: {}, ranks: [] };
+  const share = (f, a) => (f + a > 0 ? (f / (f + a)) * 100 : null);
   const SK = await csv('skaters.csv');
   const by = {};
   for (const r of SK) if (mine.has(r.playerId)) (by[r.playerId] ??= {})[r.situation] = r;
@@ -161,8 +162,8 @@ async function advData() {
     const gp = +a.games_played;
     out.sk[id] = { gp, toi: r1(+a.icetime / 60 / Math.max(gp, 1)), gs: r1(+a.gameScore, 2), gsg: r1(+a.gameScore / Math.max(gp, 1), 2),
       xg: r1(+a.I_F_xGoals, 2), g: +a.I_F_goals, gax: r1(+a.I_F_goals - +a.I_F_xGoals, 2), hd: +a.I_F_highDangerShots, hdg: +a.I_F_highDangerGoals,
-      cf: e ? r1(+e.onIce_corsiPercentage * 100) : null, xgf: e ? r1(+e.onIce_xGoalsPercentage * 100) : null,
-      rcf: e ? r1((+e.onIce_corsiPercentage - +e.offIce_corsiPercentage) * 100) : null };
+      cf: e ? r1(share(+e.OnIce_F_shotAttempts, +e.OnIce_A_shotAttempts)) : null, xgf: e ? r1(share(+e.OnIce_F_xGoals, +e.OnIce_A_xGoals)) : null,
+      hdcf: e ? r1(share(+e.OnIce_F_highDangerShots, +e.OnIce_A_highDangerShots)) : null };
   }
   const GO = await csv('goalies.csv');
   for (const r of GO) if (mine.has(r.playerId) && r.situation === 'all') {
@@ -173,8 +174,8 @@ async function advData() {
   const t5 = TM.filter((r) => r.situation === '5on5'), ta = TM.filter((r) => r.situation === 'all');
   const meT = (rows) => rows.find((r) => r.team === TEAM_CODE);
   const M = [
-    ['xgf', 'Expected goals share', t5, (r) => +r.xGoalsPercentage, 1, 'pct'],
-    ['cf', 'Shot attempt share (Corsi)', t5, (r) => +r.corsiPercentage, 1, 'pct'],
+    ['xgf', 'Expected goals share', t5, (r) => +r.xGoalsFor / Math.max(+r.xGoalsFor + +r.xGoalsAgainst, 0.01), 1, 'pct'],
+    ['cf', 'Shot attempt share (Corsi)', t5, (r) => +r.shotAttemptsFor / Math.max(+r.shotAttemptsFor + +r.shotAttemptsAgainst, 1), 1, 'pct'],
     ['hdcf', 'High-danger chance share', t5, (r) => +r.highDangerShotsFor / Math.max(+r.highDangerShotsFor + +r.highDangerShotsAgainst, 1), 1, 'pct'],
     ['xgf60', 'Expected goals for / 60', t5, (r) => +r.xGoalsFor / Math.max(+r.iceTime, 1) * 3600, 1, 2],
     ['xga60', 'Expected goals against / 60', t5, (r) => +r.xGoalsAgainst / Math.max(+r.iceTime, 1) * 3600, -1, 2],
